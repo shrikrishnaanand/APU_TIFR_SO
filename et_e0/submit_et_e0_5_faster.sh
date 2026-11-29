@@ -1,13 +1,14 @@
 #!/bin/bash
-# cpu28: longest time limit on the cluster (14 days), 28 cores/node.
-# Sage symbolics are mostly single-threaded, so 8 cores is plenty and
+# This cluster only has the "gpu" partition (1-day limit). The job only uses
+# CPU: Sage never touches the GPU, so no --gres=gpu is requested.
+# Sage symbolics are single-threaded, so 1 core is enough and
 # gets scheduled sooner than a whole node.
-#SBATCH --partition=cpu28
+#SBATCH --partition=gpu
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=8
+#SBATCH --cpus-per-task=1
 #SBATCH --mem=64G
-#SBATCH --time=14-00:00:00
+#SBATCH --time=1-00:00:00
 #SBATCH --job-name=et_e0_5_faster
 #SBATCH --output=et_e0_5_faster_%j.out
 #SBATCH --error=et_e0_5_faster_%j.out

@@ -1,8 +1,9 @@
 #!/bin/bash
-# cpu28: 28 cores/node; 1 day is enough for et_e0_3.
+# This cluster only has the "gpu" partition (1-day limit). The job only uses
+# CPU: Sage symbolics never touch the GPU, so no --gres=gpu is requested.
 # Sage symbolics (taylor/subs) are single-threaded, so 1 core is enough and
 # gets scheduled sooner than a whole node.
-#SBATCH --partition=cpu28
+#SBATCH --partition=gpu
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1

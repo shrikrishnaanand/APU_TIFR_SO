@@ -25,7 +25,7 @@ References used throughout:
 **`et_e0/`**: Inverts x(e_t) to get e_t(e0, chi) to 3PN, the generalisation of Eqs. (63)-(64) of [Tiwari 2019] with spin-orbit terms. It works by iterating in powers of e0:
 - `et_e0_1` gives e0^1, saved in `LO_e0/`.
 - `et_e0_3` gives e0^3, saved in `NLO_e0/`.
-- `et_e0_5` gives e0^5, saved in `NNLO_e0/`.
+- `et_e0_5_faster` gives e0^5, saved in `NNLO_e0_faster/` (use these; `NNLO_e0/` only keeps the N, 1PN and 1.5PN pieces of the original slow run).
 
 Each PN order keeps only its own Xi^k coefficient. The `_faster` notebooks speed up the computation with exact truncated power series, and their results are in `*_faster/`.
 

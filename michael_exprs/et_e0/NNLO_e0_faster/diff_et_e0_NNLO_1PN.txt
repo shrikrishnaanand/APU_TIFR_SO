@@ -1,0 +1,5 @@
+# difference (original - fast) of the Xi^2 part at 1PN; 0 means identical
+
+diff_et_e0_NNLO_1PN =
+0
+

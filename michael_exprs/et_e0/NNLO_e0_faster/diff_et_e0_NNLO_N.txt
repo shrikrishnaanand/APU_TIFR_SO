@@ -1,0 +1,5 @@
+# difference (original - fast) of the Xi^0 part at N; 0 means identical
+
+diff_et_e0_NNLO_N =
+0
+

@@ -1,0 +1,1 @@
+-6848/21*euler_gamma + 2270/3*pi*SO*chi_A*delta*flagTail - 520*pi*SO*chi_S*eta*flagTail + 2270/3*pi*SO*chi_S*flagTail - 320*pi**2*flagTail**2 + 2255/12*pi**2*eta - 127825/1296*eta**3 + 320/3*pi**2 + 76055/1728*eta**2 - 15737765635/3048192*eta - 13696/21*log(2) - 3424/21*log(x) + 11583231236531/4694215680

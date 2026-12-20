@@ -6,13 +6,19 @@ Convention (phase/phase_3PN.ipynb):
 with x = (2 pi M f / j)^(2/3) and chi = f / f0 (f0 = frequency where e0 is defined).
 The dominant (circular-like) harmonic is j = 2, n = -2: with that choice the
 circular limit of P_m is the usual TaylorF2 coefficient (e.g. P2 -> 3715/756 + 55/9 eta).
+
+The P_m are read from P_cache/P<m>_e<k>.txt (j = 2, n = -2) and P_cache/j2_n-3/ (j = 2, n = -3),
+written by prepare_P_cache.ipynb (Sage): already expanded, with flagHF = 0 fixed and split into e0^0, e0^2, e0^4.
+Re-run that notebook whenever ../phase/psi/P*.txt change.
 """
 from pathlib import Path
 
 import numpy as np
 import sympy as sp
 
-PSI_DIR = Path(__file__).resolve().parent.parent / "phase" / "psi"
+PSI_DIR = Path(__file__).resolve().parent.parent.parent / "phase" / "psi"
+CACHE_DIR = Path(__file__).resolve().parent / "P_cache"
+E0_POWERS = (0, 2, 4)
 MTSUN_SI = 4.925490947641267e-06  # G Msun / c^3 [s], same value as LAL
 
 SYMS = {name: sp.Symbol(name) for name in
@@ -21,28 +27,42 @@ LOCALS = dict(SYMS, pi=sp.pi, euler_gamma=sp.EulerGamma, log=sp.log)
 ORDERS = (0, 2, 3, 4, 5, 6)
 
 
-def load_P(m):
-    """Raw sympy expression for P_m, read from ../phase/psi/P<m>.txt."""
-    txt = (PSI_DIR / f"P{m}.txt").read_text()
-    rhs = txt.split(f"P{m} =", 1)[1].strip()
-    return sp.parse_expr(rhs.replace("^", "**"), local_dict=LOCALS)
+CACHED_HARMONICS = {(2, -2): CACHE_DIR, (2, -3): CACHE_DIR / "j2_n-3"}
 
 
-def specialise(expr, j=2, n=-2, spins=None, flagTail=1, flagHF=0, e0_max=4):
-    """Fix harmonic, flags and spins; keep powers of e0 up to e0_max.
+def load_P(m, j=2, n=-2):
+    """P_m (flagHF = 0) of harmonic (j, n) from the Sage cache, as a dict {k: coefficient of e0^k}.
 
+    Cached harmonics: CACHED_HARMONICS.  All n-dependence comes from the periastron advance
+    (factor j + n), so (2, -2) is also the j = 2 phase without periastron-advance terms."""
+    if (j, n) not in CACHED_HARMONICS:
+        raise ValueError(f"harmonic (j={j}, n={n}) not cached; add it to prepare_P_cache.ipynb")
+    out = {}
+    for k in E0_POWERS:
+        path = CACHED_HARMONICS[(j, n)] / f"P{m}_e{k}.txt"
+        if not path.exists() or path.stat().st_mtime < (PSI_DIR / f"P{m}.txt").stat().st_mtime:
+            raise RuntimeError(f"{path} missing or older than ../phase/psi/P{m}.txt: "
+                               "run prepare_P_cache.ipynb (Sage kernel) first")
+        out[k] = sp.parse_expr(path.read_text(), local_dict=LOCALS)
+    return out
+
+
+def specialise(P, j=2, n=-2, spins=None, flagTail=1, flagHF=0, e0_max=4):
+    """Fix flags and spins; keep powers of e0 up to e0_max.  P is the dict from load_P.
+
+    Only the dominant harmonic (j=2, n=-2, flagHF=0) is cached.
     spins=None means non-spinning (SO = 0).  Otherwise a dict with
     chi_S, chi_A, delta (and SO=1 is used)."""
+    if (j, n, flagHF) != (2, -2, 0):
+        raise ValueError("P_cache holds only j=2, n=-2, flagHF=0; extend prepare_P_cache.ipynb")
     s = SYMS
-    sub = {s["j"]: j, s["n"]: n, s["flagTail"]: flagTail, s["flagHF"]: flagHF}
+    sub = {s["flagTail"]: flagTail}
     if spins is None:
         sub[s["SO"]] = 0
     else:
         sub.update({s["SO"]: 1, s["chi_S"]: spins["chi_S"],
                     s["chi_A"]: spins["chi_A"], s["delta"]: spins["delta"]})
-    e = sp.expand(expr.subs(sub))
-    poly = sp.Poly(e, s["e0"])  # e0 only appears with integer powers
-    return sp.expand(sum(c * s["e0"] ** k for (k,), c in poly.terms() if k <= e0_max))
+    return sum(P[k].subs(sub) * s["e0"] ** k for k in E0_POWERS if k <= e0_max)
 
 
 class OurPhase:

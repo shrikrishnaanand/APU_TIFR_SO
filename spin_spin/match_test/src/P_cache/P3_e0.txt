@@ -1,0 +1,1 @@
+113/3*SO*chi_A*delta - 76/3*SO*chi_S*eta + 113/3*SO*chi_S - 16*pi*flagTail

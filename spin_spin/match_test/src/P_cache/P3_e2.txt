@@ -1,0 +1,1 @@
+-3059/153*SO*chi_A*delta/chi**(19/9) + 26779/1530*SO*chi_S*eta/chi**(19/9) - 3059/153*SO*chi_S/chi**(19/9) + 123245/26316*SO*chi_A*delta/chi**(28/9) - 43175/13158*SO*chi_S*eta/chi**(28/9) + 65561/4080*pi*flagTail/chi**(19/9) + 123245/26316*SO*chi_S/chi**(28/9) - 295945/35088*pi*flagTail/chi**(28/9)

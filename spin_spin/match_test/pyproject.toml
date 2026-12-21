@@ -1,0 +1,16 @@
+[project]
+name = "match-test"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "lalsuite>=8.0.2",
+    "matplotlib>=3.11.2",
+    "nbconvert>=7.18.0",
+    "nbformat>=5.11.1",
+    "numpy>=2.4.6",
+    "pycbc>=2.12.1",
+    "scipy>=1.17.1",
+    "sympy>=1.14.0",
+    "tqdm>=4.70.2",
+]

@@ -1,0 +1,1 @@
+-405/4*SO**2*chi_A*chi_S*delta + 200*SO**2*chi_A**2*eta + 5/2*SO**2*chi_S**2*eta - 405/8*SO**2*chi_A**2 - 405/8*SO**2*chi_S**2 - 50*SO**2*delta*kappaA + 100*SO**2*eta*kappaS - 50*SO**2*kappaS + 3085/72*eta**2 + 27145/504*eta + 15293365/508032
